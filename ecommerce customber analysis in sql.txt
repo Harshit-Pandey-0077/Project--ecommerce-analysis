@@ -1,0 +1,36 @@
+ecommerce customber analysis
+
+Select * from custdata;
+select count(*) from custdata ;
+
+-- 1. Total gian by product category  
+SELECT Product_Category, 
+SUM(Total_Purchase_Amount) AS Total_Revenue
+FROM CustData
+GROUP BY Product_Category
+ORDER BY Total_Revenue DESC;
+
+-- 2. Average amount by each custombr
+SELECT Customer_ID, 
+AVG(Total_Purchase_Amount) AS Avg_Order_Value
+FROM CustData
+GROUP BY Customer_ID;
+
+-- 3. Gender-based spending
+SELECT Gender, 
+SUM(Total_Purchase_Amount) AS Total_Spend
+FROM CustData
+GROUP BY Gender;
+
+-- 4. Payment method popularity
+SELECT Payment_Method, 
+COUNT(*) AS Num_Transactions,
+SUM(Total_Purchase_Amount) AS Total_Spend
+FROM CustData
+GROUP BY Payment_Method
+ORDER BY Num_Transactions DESC;
+
+-- 5. Total money spent by each customer
+SELECT Customer_ID, SUM(Total_Purchase_Amount) AS Total_Spend
+FROM CustData
+GROUP BY Customer_ID;
